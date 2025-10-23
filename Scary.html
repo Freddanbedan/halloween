@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Very Scary</title>
+
+  <!-- Google font (Butcherman för skräcktema) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Butcherman&display=swap" rel="stylesheet">
+
+  <!-- Din CSS -->
+  <link rel="stylesheet" href="Scary.css">
+
+  <style>
+    body {
+      background-color: black;
+      color: red;
+      font-family: 'Butcherman', cursive;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    h1 {
+      font-size: 80px;
+      text-shadow: 0 0 20px red;
+    }
+
+    p {
+      font-size: 24px;
+      color: white;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 24px;
+      background-color: darkred;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Butcherman', cursive;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: crimson;
+      transform: scale(1.1);
+      box-shadow: 0 0 20px red;
+    }
+
+    #bild {
+      display: none; 
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="scary">
+    <h1>Scary!!!</h1>
+    <p>Do you dare press this button?</p>
+    <button onclick="spelaLjudOchVisaBild()">Do You Dare!</button>
+  </div>
+
+ 
+  <audio id="mittLjud" src="five-nights-at-freddys-full-scream-sound_2.mp3"></audio>
+
+
+  <img id="bild" src="scaryface.jpg" alt="Scary face">
+
+  <script>
+    function spelaLjudOchVisaBild() {
+      const ljud = document.getElementById('mittLjud');
+      const bild = document.getElementById('bild');
+
+      ljud.currentTime = 0; 
+      ljud.play();          
+      bild.style.display = 'block';
+
+      
+      setTimeout(() => {
+        bild.style.display = 'none';
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
